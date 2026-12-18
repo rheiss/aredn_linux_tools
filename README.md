@@ -53,6 +53,11 @@ Example cron entry that logs only when something isn't OK:
 
 - Uses HTTP on port 80 and falls back to 8080 (older firmware). Override with `--port`.
 - If the host can't resolve `*.local.mesh` names, use `--start <node IP>`. The crawl
-  itself uses neighbor IPs, so it doesn't need DNS.
-- Tested only against mock nodes so far; sysinfo.json fields vary a little between
-  firmware versions, and the script reads them defensively.
+  uses neighbor IPs where it can. Newer firmware sometimes reports a neighbor by a
+  link-local address (169.254.x.x), which only works on that one radio link, so for
+  those the script looks up the node's `.local.mesh` name instead. The host's DNS
+  should point at its mesh node, which it does by default if it gets its address
+  by DHCP from the node.
+- Tested on AREDN 4.26.10.0 (MikroTik hAP ac2, GL.iNet GL-AR300M16).
+- sysinfo.json fields vary a little between firmware versions; the script reads
+  them defensively.

@@ -41,6 +41,17 @@ def is_ip(s):
         return False
 
 
+def neighbor_target(n):
+    """Address to reach a neighbor from this host. Link-local IPs (169.254.x.x, fe80::)
+    only work on that one radio link, so use the node's mesh name instead."""
+    try:
+        if ipaddress.ip_address(n["ip"]).is_link_local:
+            return to_target(n["name"])
+    except ValueError:
+        pass
+    return n["ip"]
+
+
 def to_target(entry):
     """Turn a node-list entry into something we can connect to."""
     entry = entry.strip()
@@ -179,7 +190,7 @@ def crawl(seeds, args):
                         if n["type"] == "TUN" and not args.follow_tunnels:
                             continue
                         if n["name"].upper() not in results:
-                            frontier.append((n["name"], n["ip"], hops + 1))
+                            frontier.append((n["name"], neighbor_target(n), hops + 1))
 
     # A neighbor that failed on one IP but answered on another is fine.
     for key, rec in failed.items():
