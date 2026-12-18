@@ -2,6 +2,12 @@
 
 Tools that run on a Linux (Debian) host connected to an AREDN mesh node.
 
+## Tools
+
+- [aredn_status.py](#aredn_statuspy-mesh-node-status-checker): mesh node status checker
+- [ntp/](ntp/README.md): make the Debian host an NTP time server for the mesh (chrony),
+  plus `ntp_check.py` for testing any NTP server
+
 ## aredn_status.py: mesh node status checker
 
 Polls each node's `/cgi-bin/sysinfo.json` (no login, nothing installed on the nodes)
