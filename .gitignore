@@ -1,0 +1,5 @@
+# local node list (copy of nodes.example.txt)
+nodes.txt
+__pycache__/
+*.pyc
+.DS_Store

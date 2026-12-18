@@ -1,0 +1,7 @@
+# Nodes that should always be up. One per line: node name or IP.
+# Bare names get ".local.mesh" appended. Anything listed here that
+# doesn't answer is reported as DOWN, even if it has dropped off the mesh.
+#
+# KD2ETU-home
+# KD2ETU-roof
+# 10.54.12.1
